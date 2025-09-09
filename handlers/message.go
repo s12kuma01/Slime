@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"context"
 	"strings"
 
 	"github.com/disgoorg/disgo/events"
@@ -44,8 +43,7 @@ func (h *MessageHandler) OnMessageCreate(event *events.MessageCreate) {
 
 	if event.GuildID != nil {
 		guildID := event.GuildID.String()
-		guild := event.Guild()
-		if guild != nil {
+		if guild, ok := event.Guild(); ok {
 			if err := h.guildRepo.UpsertGuild(guildID, guild.Name, h.config.Bot.Prefix); err != nil {
 				h.logger.Error("ギルド情報の更新に失敗しました", "error", err, "guild_id", guildID)
 			}
@@ -71,8 +69,8 @@ func (h *MessageHandler) OnMessageCreate(event *events.MessageCreate) {
 }
 
 func getGuildNameFromMessage(event *events.MessageCreate) string {
-	if event.Guild() != nil {
-		return event.Guild().Name
+	if guild, ok := event.Guild(); ok {
+		return guild.Name
 	}
 	return "DM"
 }

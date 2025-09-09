@@ -11,13 +11,12 @@ import (
 )
 
 func InitializeBot(configPath string) (*bot.Bot, func(), error) {
-	wire.Build(
+	panic(wire.Build(
 		ConfigSet,
 		DatabaseSet,
 		CommandSet,
 		HandlerSet,
 		BotSet,
 		wire.Bind(new(commands.Command), new(*ping.PingCommand)),
-	)
-	return nil, nil, nil
+	))
 }

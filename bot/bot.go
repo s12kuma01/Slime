@@ -62,7 +62,6 @@ func (b *Bot) Start(ctx context.Context) error {
 			cache.WithCaches(
 				cache.FlagGuilds,
 				cache.FlagChannels,
-				cache.FlagUsers,
 			),
 		),
 		bot.WithEventListeners(&events.ListenerAdapter{
@@ -106,14 +105,14 @@ func (b *Bot) registerCommands(ctx context.Context) error {
 	for _, cmd := range commands {
 		if cmd.Type() == commands.SlashCommand {
 			discordCommand := discord.SlashCommandCreate{
-				Name:         cmd.Name(),
-				Description:  cmd.Description(),
-				Options:      cmd.Options(),
-				DefaultMemberPermissions: &discord.Permissions{},
+				Name:        cmd.Name(),
+				Description: cmd.Description(),
+				Options:     cmd.Options(),
 			}
 			
-			for _, perm := range cmd.Permissions() {
-				*discordCommand.DefaultMemberPermissions |= perm
+			if len(cmd.Permissions()) > 0 {
+				perms := discord.NewPermissions(cmd.Permissions()...)
+				discordCommand.DefaultMemberPermissions = &perms
 			}
 
 			discordCommands = append(discordCommands, discordCommand)
@@ -122,8 +121,8 @@ func (b *Bot) registerCommands(ctx context.Context) error {
 
 	var guildID *discord.Snowflake
 	if b.config.Bot.GuildID != "" {
-		id := discord.Snowflake(0)
-		if err := id.UnmarshalText([]byte(b.config.Bot.GuildID)); err != nil {
+		id, err := discord.SnowflakeFromString(b.config.Bot.GuildID)
+		if err != nil {
 			return fmt.Errorf("無効なギルドID: %w", err)
 		}
 		guildID = &id

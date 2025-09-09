@@ -31,8 +31,8 @@ func (c *PingCommand) Category() string {
 	return "ユーティリティ"
 }
 
-func (c *PingCommand) Permissions() []discord.Permission {
-	return []discord.Permission{}
+func (c *PingCommand) Permissions() []discord.Permissions {
+	return []discord.Permissions{}
 }
 
 func (c *PingCommand) Options() []discord.ApplicationCommandOption {
@@ -65,7 +65,7 @@ func (c *PingCommand) Execute(ctx context.Context, event *events.ApplicationComm
 		SetTimestamp(time.Now()).
 		Build()
 
-	return event.UpdateMessage(discord.MessageUpdate{
+	return event.UpdateInteractionResponse(discord.MessageUpdate{
 		Embeds: &[]discord.Embed{updatedEmbed},
 	})
 }

@@ -119,8 +119,8 @@ func (r *Registry) ExecuteCommand(ctx context.Context, event *events.Application
 }
 
 func getGuildName(event *events.ApplicationCommandInteractionCreate) string {
-	if event.Guild() != nil {
-		return event.Guild().Name
+	if guild, ok := event.Guild(); ok {
+		return guild.Name
 	}
 	return "DM"
 }

@@ -20,7 +20,7 @@ type Command interface {
 	Description() string
 	Type() CommandType
 	Category() string
-	Permissions() []discord.Permission
+	Permissions() []discord.Permissions
 	Options() []discord.ApplicationCommandOption
 	Execute(ctx context.Context, event *events.ApplicationCommandInteractionCreate) error
 }
@@ -34,7 +34,7 @@ type CommandInfo struct {
 	Description string
 	Type        CommandType
 	Category    string
-	Permissions []discord.Permission
+	Permissions []discord.Permissions
 	Options     []discord.ApplicationCommandOption
 	Aliases     []string
 	Usage       string
@@ -43,33 +43,28 @@ type CommandInfo struct {
 
 type CommandContext struct {
 	Event   *events.ApplicationCommandInteractionCreate
-	Options map[string]*discord.ApplicationCommandInteractionDataOption
+	Options map[string]discord.ApplicationCommandInteractionDataOption
 	User    discord.User
 	Guild   *discord.Guild
-	Channel discord.GuildChannel
+	Channel discord.InteractionChannel
 }
 
 func NewCommandContext(event *events.ApplicationCommandInteractionCreate) *CommandContext {
 	ctx := &CommandContext{
 		Event:   event,
-		Options: make(map[string]*discord.ApplicationCommandInteractionDataOption),
+		Options: make(map[string]discord.ApplicationCommandInteractionDataOption),
 		User:    event.User(),
 	}
 
-	if event.Guild() != nil {
-		ctx.Guild = event.Guild()
+	if guild, ok := event.Guild(); ok {
+		ctx.Guild = &guild
 	}
 
-	if event.Channel() != nil {
-		if guildChannel, ok := event.Channel().(discord.GuildChannel); ok {
-			ctx.Channel = guildChannel
-		}
-	}
+	ctx.Channel = event.Channel()
 
-	if slashCommandData := event.SlashCommandInteractionData(); slashCommandData != nil {
-		for _, option := range slashCommandData.Options {
-			ctx.Options[option.Name] = &option
-		}
+	slashCommandData := event.SlashCommandInteractionData()
+	for _, option := range slashCommandData.Options {
+		ctx.Options[option.Name] = option
 	}
 
 	return ctx
@@ -98,21 +93,29 @@ func (ctx *CommandContext) GetBoolOption(name string) bool {
 
 func (ctx *CommandContext) GetUserOption(name string) *discord.User {
 	if option, exists := ctx.Options[name]; exists {
-		return option.User()
+		user := option.User()
+		return &user
 	}
 	return nil
 }
 
+func getFlags(ephemeral bool) discord.MessageFlags {
+	if ephemeral {
+		return discord.MessageFlagEphemeral
+	}
+	return discord.MessageFlags(0)
+}
+
 func (ctx *CommandContext) Reply(content string, ephemeral bool) error {
 	return ctx.Event.CreateMessage(discord.MessageCreate{
-		Content:   content,
-		Flags:     discord.MessageFlagEphemeral.If(ephemeral),
+		Content: content,
+		Flags:   getFlags(ephemeral),
 	})
 }
 
 func (ctx *CommandContext) ReplyEmbed(embed discord.Embed, ephemeral bool) error {
 	return ctx.Event.CreateMessage(discord.MessageCreate{
 		Embeds: []discord.Embed{embed},
-		Flags:  discord.MessageFlagEphemeral.If(ephemeral),
+		Flags:  getFlags(ephemeral),
 	})
 }

@@ -36,17 +36,19 @@ func (h *InteractionHandler) OnApplicationCommandInteraction(event *events.Appli
 	
 	user := event.User()
 	var guildID string
-	if event.Guild() != nil {
-		guildID = event.Guild().ID.String()
+	if guild, ok := event.Guild(); ok {
+		guildID = guild.ID.String()
 	}
 
 	if err := h.userRepo.UpsertUser(user.ID.String(), user.Username, user.Discriminator); err != nil {
 		h.logger.Error("ユーザー情報の更新に失敗しました", "error", err, "user_id", user.ID)
 	}
 
-	if guildID != "" && event.Guild() != nil {
-		if err := h.guildRepo.UpsertGuild(guildID, event.Guild().Name, "!"); err != nil {
-			h.logger.Error("ギルド情報の更新に失敗しました", "error", err, "guild_id", guildID)
+	if guildID != "" {
+		if guild, ok := event.Guild(); ok {
+			if err := h.guildRepo.UpsertGuild(guildID, guild.Name, "!"); err != nil {
+				h.logger.Error("ギルド情報の更新に失敗しました", "error", err, "guild_id", guildID)
+			}
 		}
 	}
 
