@@ -1,0 +1,19 @@
+[bot]
+# Discord Bot Token (必須)
+token = "YOUR_BOT_TOKEN_HERE"
+# コマンドプレフィックス (デフォルト: "!")
+prefix = "!"
+# サーバーID (開発用、本番では空文字にする)
+guild_id = ""
+# BOTの説明
+description = "Athena - 多機能Discord BOT"
+
+[database]
+# SQLiteデータベースファイルのパス
+path = "data/athena.db"
+
+[logging]
+# ログレベル (debug, info, warn, error)
+level = "info"
+# ログファイルのパス (空文字の場合は標準出力のみ)
+file = ""
