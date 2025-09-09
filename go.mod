@@ -1,4 +1,4 @@
-module github.com/Sumire-Labs/Athena
+module github.com/s12kuma01/Athena
 
 go 1.25.1
 
