@@ -6,7 +6,7 @@ import (
 
 	"github.com/disgoorg/disgo/discord"
 	"github.com/disgoorg/disgo/events"
-	"github.com/user/athena/commands"
+	"github.com/s12kuma01/Athena/commands"
 )
 
 type PingCommand struct{}

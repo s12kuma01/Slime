@@ -13,10 +13,10 @@ import (
 	"github.com/disgoorg/disgo/discord"
 	"github.com/disgoorg/disgo/events"
 	"github.com/disgoorg/disgo/gateway"
-	"github.com/user/athena/commands"
-	"github.com/user/athena/config"
-	"github.com/user/athena/handlers"
-	"github.com/user/athena/logger"
+	"github.com/s12kuma01/Athena/commands"
+	"github.com/s12kuma01/Athena/config"
+	"github.com/s12kuma01/Athena/handlers"
+	"github.com/s12kuma01/Athena/logger"
 )
 
 type Bot struct {

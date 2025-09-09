@@ -5,9 +5,9 @@ package di
 
 import (
 	"github.com/google/wire"
-	"github.com/user/athena/bot"
-	"github.com/user/athena/commands"
-	"github.com/user/athena/commands/ping"
+	"github.com/s12kuma01/Athena/bot"
+	"github.com/s12kuma01/Athena/commands"
+	"github.com/s12kuma01/Athena/commands/ping"
 )
 
 func InitializeBot(configPath string) (*bot.Bot, func(), error) {

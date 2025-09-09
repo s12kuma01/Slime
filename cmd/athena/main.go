@@ -6,7 +6,7 @@ import (
 	"log"
 	"os"
 
-	"github.com/user/athena/di"
+	"github.com/s12kuma01/Athena/di"
 )
 
 func main() {

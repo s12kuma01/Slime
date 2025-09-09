@@ -5,9 +5,9 @@ import (
 	"strings"
 
 	"github.com/disgoorg/disgo/events"
-	"github.com/user/athena/config"
-	"github.com/user/athena/database/repository"
-	"github.com/user/athena/logger"
+	"github.com/s12kuma01/Athena/config"
+	"github.com/s12kuma01/Athena/database/repository"
+	"github.com/s12kuma01/Athena/logger"
 )
 
 type MessageHandler struct {
@@ -36,7 +36,6 @@ func (h *MessageHandler) OnMessageCreate(event *events.MessageCreate) {
 		return
 	}
 
-	ctx := context.Background()
 	user := event.Message.Author
 	
 	if err := h.userRepo.UpsertUser(user.ID.String(), user.Username, user.Discriminator); err != nil {

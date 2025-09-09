@@ -1,17 +1,15 @@
 package di
 
 import (
-	"database/sql"
-
 	"github.com/google/wire"
-	"github.com/user/athena/bot"
-	"github.com/user/athena/commands"
-	"github.com/user/athena/commands/ping"
-	"github.com/user/athena/config"
-	"github.com/user/athena/database"
-	"github.com/user/athena/database/repository"
-	"github.com/user/athena/handlers"
-	"github.com/user/athena/logger"
+	"github.com/s12kuma01/Athena/bot"
+	"github.com/s12kuma01/Athena/commands"
+	"github.com/s12kuma01/Athena/commands/ping"
+	"github.com/s12kuma01/Athena/config"
+	"github.com/s12kuma01/Athena/database"
+	"github.com/s12kuma01/Athena/database/repository"
+	"github.com/s12kuma01/Athena/handlers"
+	"github.com/s12kuma01/Athena/logger"
 )
 
 func ProvideConfig(configPath string) (*config.Config, error) {

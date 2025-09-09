@@ -1,10 +1,8 @@
 package handlers
 
 import (
-	"context"
-
 	"github.com/disgoorg/disgo/events"
-	"github.com/user/athena/logger"
+	"github.com/s12kuma01/Athena/logger"
 )
 
 type ReadyHandler struct {
@@ -18,14 +16,14 @@ func NewReadyHandler(logger *logger.Logger) *ReadyHandler {
 }
 
 func (h *ReadyHandler) OnReady(event *events.Ready) {
-	h.logger.Info("BOTが正常に起動しました", 
-		"bot_name", event.User.Username, 
+	h.logger.Info("BOTが正常に起動しました",
+		"bot_name", event.User.Username,
 		"bot_id", event.User.ID,
 		"guilds", len(event.Guilds),
 	)
 
-	h.logger.Debug("BOT情報", 
-		"discriminator", event.User.Discriminator, 
+	h.logger.Debug("BOT情報",
+		"discriminator", event.User.Discriminator,
 		"verified", event.User.Verified,
 		"bot", event.User.Bot,
 	)

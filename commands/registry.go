@@ -6,7 +6,7 @@ import (
 	"sync"
 
 	"github.com/disgoorg/disgo/events"
-	"github.com/user/athena/logger"
+	"github.com/s12kuma01/Athena/logger"
 )
 
 type Registry struct {
